@@ -13,4 +13,4 @@ Es la metodología de criticidad de los puntos. La escala de producción, las ba
 
 ## Alcance
 
-Los equipos, fallas y costos del ejemplo son ficticios. El resultado es una prioridad relativa y orientativa: no reemplaza un análisis de riesgo ni los criterios de seguridad y ambiente de cada organización.
+Los equipos, fallas y costos del ejemplo son ficticios. El resultado es una prioridad relativa y orientativa: no reemplaza un análisis de riesgo ni los criterios de seguridad y ambiente de cada organización. Cada organización debe ajustar los puntajes y límites a su contexto.
