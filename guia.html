@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de uso · Matriz de Criticidad de Equipos | Zenner</title>
+<meta name="description" content="Fórmula, escalas, procedimiento y límites de la Matriz de Criticidad de Equipos.">
+<meta property="og:title" content="Guía de uso · Matriz de Criticidad de Equipos | Zenner">
+<meta property="og:description" content="Fórmula, escalas, procedimiento y límites de la Matriz de Criticidad de Equipos.">
+<style>
+html,body{margin:0;min-height:100%;background:#071019;color-scheme:dark}
+.aviso{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px clamp(14px,4vw,40px);background:#f26a00;color:#16110d;font:15px/1.45 Inter,"Segoe UI",Arial,sans-serif}
+.aviso p{margin:0;flex:1 1 300px;max-width:820px}.aviso div{display:flex;flex-wrap:wrap;gap:8px}
+.aviso a,.aviso button{min-height:44px;padding:0 18px;border:2px solid #16110d;border-radius:9px;background:transparent;color:#16110d;font:700 15px Inter,"Segoe UI",Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.aviso a[aria-current]{background:#16110d;color:#fff}.aviso :focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="aviso"><p><strong>Herramienta con fines educativos.</strong> Los equipos, fallas y costos del ejemplo son ficticios. El resultado es una prioridad orientativa.</p>
+<div><a href="index.html">Matriz</a><a href="guia.html" aria-current="page">Guía de uso</a><a href="matriz-criticidad-equipos.zip" download>Descargar</a></div></div>
+<main><!-- ========== INICIO APP (publicar desde aquí) ========== -->
+<style>
+.zenner-criticality-guide{--bg:#071019;--p:#101c27;--p2:#152533;--line:#2b4252;--t:#f5f7f8;--m:#9db0be;--o:#f26a00;--low:#31d69a;--medium:#ffc34d;--high:#ff5c69}
+    .zenner-criticality-guide *{box-sizing:border-box}.zenner-criticality-guide{margin:0;background:radial-gradient(circle at 78% 0,#17364a,#071019 52%);color:var(--t);font-family:"Segoe UI",Arial,sans-serif}.zenner-criticality-guide .wrap{width:min(1120px,94vw);margin:25px auto 50px}.zenner-criticality-guide .head,.zenner-criticality-guide .card{border:1px solid var(--line);border-radius:16px;background:#101c27}.zenner-criticality-guide .head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px}.zenner-criticality-guide .head h1{margin:0;font-size:22px}.zenner-criticality-guide .head p{margin:4px 0 0;color:var(--m);font-size:11px}.zenner-criticality-guide .head a{color:#fff;text-decoration:none;border:1px solid #42657b;border-radius:8px;padding:9px 12px;font-size:11px}.zenner-criticality-guide .card{margin-top:14px;padding:20px}.zenner-criticality-guide .card h2{margin:0 0 10px;font-size:18px}.zenner-criticality-guide .card h3{margin:18px 0 7px;font-size:14px;color:#ff9b4a}.zenner-criticality-guide .card p,.zenner-criticality-guide .card li{color:#b6c8d3;font-size:12px;line-height:1.65}.zenner-criticality-guide .formula{padding:13px;border-left:3px solid var(--o);background:#152532;font:12px Consolas,monospace}.zenner-criticality-guide .table-wrap{overflow-x:auto}.zenner-criticality-guide .table{width:100%;border-collapse:collapse;font-size:11px}.zenner-criticality-guide .table th,.zenner-criticality-guide .table td{padding:9px;border:1px solid var(--line);text-align:left}.zenner-criticality-guide .note{padding:12px;border-radius:9px;background:#172936;color:#c7dae5;font-size:11px;line-height:1.55}.zenner-criticality-guide .source-link{color:#7dcbff}.zenner-criticality-guide .matrix-wrap{overflow-x:auto;margin-top:14px}.zenner-criticality-guide .base-matrix{display:grid;grid-template-columns:76px repeat(5,minmax(105px,1fr));gap:5px;min-width:700px}.zenner-criticality-guide .mx{min-height:68px;display:grid;place-items:center;padding:7px;border:1px solid rgba(255,255,255,.14);border-radius:8px;text-align:center;font-size:10px}.zenner-criticality-guide .mx.axis{background:#172631;color:#c3d2da;font-weight:800}.zenner-criticality-guide .mx.axis span{display:block;color:#8fa6b3;font-size:8px;font-weight:600}.zenner-criticality-guide .mx.low{background:rgba(49,214,154,.23);color:#b0f8dd}.zenner-criticality-guide .mx.medium{background:rgba(255,195,77,.23);color:#ffe1a1}.zenner-criticality-guide .mx.high{background:rgba(255,92,105,.25);color:#ffb5bc}.zenner-criticality-guide .mx b{display:block;font-size:13px}.zenner-criticality-guide .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.zenner-criticality-guide .legend span{padding:7px 10px;border-radius:8px;color:#10151b;font-size:10px;font-weight:850}.zenner-criticality-guide .legend .low{background:var(--low)}.zenner-criticality-guide .legend .medium{background:var(--medium)}.zenner-criticality-guide .legend .high{background:var(--high)}.zenner-criticality-guide .matrix-caption{margin:11px 0 0;color:#91a6b2;font-size:10px;line-height:1.55}.zenner-criticality-guide .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.zenner-criticality-guide .level{padding:13px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;background:#15232e}.zenner-criticality-guide .level b{display:block}.zenner-criticality-guide .level span{display:block;margin-top:5px;color:#adbec8;font-size:10px;line-height:1.5}
+    .zenner-criticality-guide .source-score{width:100%;min-width:650px;border-collapse:collapse;margin-top:12px;background:#101c27;color:#c7d8e2;font-size:11px}.zenner-criticality-guide .source-score th,.zenner-criticality-guide .source-score td{padding:8px 10px;border:1px solid #314857;text-align:left}.zenner-criticality-guide .source-score tr:not(.group):nth-child(even) td{background:#142531}.zenner-criticality-guide .source-score .group th{background:transparent;color:#fff;font-weight:900;border-top:2px solid var(--o)}.zenner-criticality-guide .source-score .group th:last-child,.zenner-criticality-guide .source-score td:last-child{width:95px;text-align:center;font-weight:850}.zenner-criticality-guide .source-score .vertical{width:48px;background:transparent!important;color:#fff!important;font-weight:950;letter-spacing:.06em;text-align:center!important;writing-mode:vertical-rl;transform:rotate(180deg);border-right:3px solid var(--o)!important}
+    @media(max-width:700px){.zenner-criticality-guide .head{align-items:flex-start;gap:12px;flex-direction:column}.zenner-criticality-guide .levels{grid-template-columns:1fr}.zenner-criticality-guide .card{padding:16px}}
+</style>
+<section class="zenner-criticality-guide" id="zcgBoot" aria-label="Guía de matriz de equipos críticos">
+<div class="zcgMain wrap">
+  <header class="head"><div><h1>Guía de usuario · Matriz de Equipos Críticos</h1><p>Metodología de Análisis de Criticidad de los Puntos</p></div></header>
+
+  <section class="card"><h2>1. Objetivo</h2><p>Jerarquizar hasta 15 equipos según la combinación entre frecuencia de falla y consecuencias. El resultado es una prioridad relativa para orientar monitoreo, mantenimiento, inspecciones, repuestos y acciones de mitigación.</p><div class="formula">CRITICIDAD = Frecuencia de Fallas × [(Nivel de Producción × % Impacto × TPPR) + Costo Promedio de Reparación por Falla + Impacto en Seguridad + Impacto Ambiental]</div></section>
+
+  <section class="card"><h2>2. Matriz base utilizada por el simulador</h2><p>La matriz cruza el <strong>puntaje de frecuencia FF</strong> con cinco bandas del <strong>impacto total</strong>. Cada celda reproduce exactamente la clasificación cromática utilizada en la aplicación.</p>
+    <div class="matrix-wrap"><div class="base-matrix" role="img" aria-label="Matriz de criticidad de cinco por cinco, frecuencia versus impacto total">
+      <div class="mx axis">FF / Impacto</div><div class="mx axis">0–32<span>Banda 1</span></div><div class="mx axis">33–64<span>Banda 2</span></div><div class="mx axis">65–96<span>Banda 3</span></div><div class="mx axis">97–130<span>Banda 4</span></div><div class="mx axis">131–162<span>Banda 5</span></div>
+      <div class="mx axis">12<span>&gt;52 fallas/año</span></div><div class="mx medium"><b>MEDIA</b></div><div class="mx medium"><b>MEDIA</b></div><div class="mx high"><b>ALTA</b></div><div class="mx high"><b>ALTA</b></div><div class="mx high"><b>ALTA</b></div>
+      <div class="mx axis">6<span>27–52 fallas/año</span></div><div class="mx medium"><b>MEDIA</b></div><div class="mx medium"><b>MEDIA</b></div><div class="mx medium"><b>MEDIA</b></div><div class="mx high"><b>ALTA</b></div><div class="mx high"><b>ALTA</b></div>
+      <div class="mx axis">4<span>13–26 fallas/año</span></div><div class="mx low"><b>BAJA</b></div><div class="mx medium"><b>MEDIA</b></div><div class="mx medium"><b>MEDIA</b></div><div class="mx medium"><b>MEDIA</b></div><div class="mx high"><b>ALTA</b></div>
+      <div class="mx axis">3<span>1–12 fallas/año</span></div><div class="mx low"><b>BAJA</b></div><div class="mx low"><b>BAJA</b></div><div class="mx medium"><b>MEDIA</b></div><div class="mx medium"><b>MEDIA</b></div><div class="mx medium"><b>MEDIA</b></div>
+      <div class="mx axis">1<span>&lt;1 falla/año</span></div><div class="mx low"><b>BAJA</b></div><div class="mx low"><b>BAJA</b></div><div class="mx low"><b>BAJA</b></div><div class="mx medium"><b>MEDIA</b></div><div class="mx medium"><b>MEDIA</b></div>
+    </div></div>
+    <div class="legend"><span class="low">Criticidad baja</span><span class="medium">Criticidad media</span><span class="high">Criticidad alta</span></div>
+    <p class="matrix-caption"><strong>Regla programada:</strong> se asigna un índice de 0 a 4 a cada fila y columna. La suma de índices 0–2 es baja, 3–5 es media y 6–8 es alta. Las bandas de consecuencia 0–32, 33–64, 65–96, 97–130 y 131–162 son la parametrización adoptada por este piloto.</p>
+    <div class="note"><strong>Referencia metodológica:</strong> la estructura frecuencia × consecuencia, el carácter semicuantitativo y el uso de una matriz coloreada se basan en <a class="source-link" href="https://predictiva21.com/analisis-criticidad-integral-activos" target="_blank" rel="noopener">Predictiva21 · Análisis de Criticidad Integral de Activos</a>. La escala porcentual de producción, las bandas de consecuencia y las diagonales de color mostradas arriba son una adaptación de esta aplicación y deben ser aprobadas por la organización antes de un uso formal.</div>
+    <h3>Tabla original de estimación de puntajes</h3>
+    <p>Adaptación de la tabla fuente utilizada como referencia metodológica, expresando el nivel de producción en productos por día:</p>
+    <div class="table-wrap">
+      <table class="source-score">
+        <tbody>
+          <tr class="group"><th class="vertical" rowspan="28">ESTIMACIÓN DE PUNTAJES</th><th>FRECUENCIA DE FALLA (todo tipo de falla)</th><th>Puntaje</th></tr>
+          <tr><td>Menos de una por año</td><td>1</td></tr>
+          <tr><td>Entre 1 y 12 por año (1 interrupción mensual)</td><td>3</td></tr>
+          <tr><td>Entre 13 y 26 por año (1 interrupción cada 2 semanas)</td><td>4</td></tr>
+          <tr><td>Entre 27 y 52 por año (1 interrupción semanal)</td><td>6</td></tr>
+          <tr><td>Más de 52 fallas por año (más de 1 interrupción semanal)</td><td>12</td></tr>
+          <tr class="group"><th>1.- NIVEL DE PRODUCCIÓN</th><th>Puntaje</th></tr>
+          <tr><td>0 - 100 productos/día</td><td>1</td></tr>
+          <tr><td>101 - 1.000 productos/día</td><td>2</td></tr>
+          <tr><td>1.001 - 5.000 productos/día</td><td>4</td></tr>
+          <tr><td>5.001 - 10.000 productos/día</td><td>6</td></tr>
+          <tr><td>10.001 - 20.000 productos/día</td><td>9</td></tr>
+          <tr><td>Más de 20.000 productos/día</td><td>12</td></tr>
+          <tr class="group"><th>2.- TIEMPO PROMEDIO PARA REPARAR</th><th>Puntaje</th></tr>
+          <tr><td>Menos de 4 horas</td><td>1</td></tr>
+          <tr><td>Entre 4 y 8 horas</td><td>2</td></tr>
+          <tr><td>Entre 8 y 24 horas</td><td>4</td></tr>
+          <tr><td>Más de 24 horas</td><td>6</td></tr>
+          <tr class="group"><th>3.- COSTO DE REPARACIÓN</th><th>Puntaje</th></tr>
+          <tr><td>Menos de 100.000 USD</td><td>5</td></tr>
+          <tr><td>Entre 100.001 - 200.000 USD</td><td>10</td></tr>
+          <tr><td>Más de 200.000 USD</td><td>25</td></tr>
+          <tr class="group"><th>4.- IMPACTO EN LA SEGURIDAD</th><th>Puntaje</th></tr>
+          <tr><td>Sí</td><td>35</td></tr>
+          <tr><td>No</td><td>0</td></tr>
+          <tr class="group"><th>5.- IMPACTO AMBIENTAL</th><th>Puntaje</th></tr>
+          <tr><td>Sí</td><td>30</td></tr>
+          <tr><td>No</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="matrix-caption"><strong>Importante:</strong> se conservan los intervalos y puntajes de la tabla fuente, pero la unidad original de producción fue reemplazada por productos/día para facilitar su lectura en distintos procesos industriales. El simulador utiliza además la adaptación explicada en la sección siguiente, basada en participación porcentual en la capacidad y umbrales económicos configurables.</p>
+  </section>
+
+  <section class="card"><h2>3. Adaptación industrial utilizada</h2><p>La publicación de referencia presenta una escala de producción propia de la industria petrolera. Esta aplicación conserva la lógica y los puntajes fundamentales, pero expresa el nivel productivo como participación porcentual en la capacidad de la planta o proceso.</p><table class="table"><tr><th>Participación en capacidad</th><th>Puntaje NP</th></tr><tr><td>0–5 %</td><td>1</td></tr><tr><td>&gt;5–15 %</td><td>2</td></tr><tr><td>&gt;15–30 %</td><td>4</td></tr><tr><td>&gt;30–50 %</td><td>6</td></tr><tr><td>&gt;50–75 %</td><td>9</td></tr><tr><td>&gt;75–100 %</td><td>12</td></tr></table><p>El porcentaje de impacto representa la fracción de esa capacidad que se pierde realmente cuando falla el equipo. Por ejemplo, un equipo que maneja 40 % de la capacidad y cuya falla reduce la mitad de su producción utiliza NP = 6 e impacto = 0,50.</p></section>
+
+  <section class="card"><h2>4. Procedimiento</h2><ol><li>Defina una misma frontera de análisis para todos los equipos: planta, línea o proceso.</li><li>Configure moneda y umbrales de costo representativos para la organización.</li><li>Registre equipo, TAG, área y tipo.</li><li>Ingrese fallas/año, participación en capacidad, pérdida efectiva, TPPR y costo.</li><li>Declare consecuencias de seguridad y ambiente con participación de Operaciones, Mantenimiento y SHA.</li><li>Agregue el equipo y repita hasta completar el inventario.</li><li>Revise matriz, ranking, desglose de cálculo y recomendación.</li></ol></section>
+
+  
+
+  <section class="card"><h2>5. Clasificación y acciones</h2><div class="levels"><div class="level" style="--c:var(--high)"><b>Alta</b><span>Monitoreo de condición, alarmas, responsables, repuestos críticos, contingencia y análisis de recurrencia.</span></div><div class="level" style="--c:var(--medium)"><b>Media</b><span>Observación periódica, tendencias, inspecciones programadas y revisión de modos de falla.</span></div><div class="level" style="--c:var(--low)"><b>Baja</b><span>Inspección rutinaria y estrategia preventiva simple o correctiva controlada, cuando sea segura.</span></div></div><div class="note" style="margin-top:12px">Una clasificación baja no autoriza operar de manera insegura. Las consecuencias legales, regulatorias o intolerables deben tratarse mediante los criterios de riesgo de la organización, incluso si el puntaje relativo resulta bajo.</div></section>
+
+  <section class="card"><h2>6. Alcances</h2><p>Es una herramienta semicuantitativa de priorización, no un cálculo de riesgo financiero absoluto. Los resultados dependen de la calidad y consistencia de los datos. Se recomienda que la evaluación sea realizada por un equipo con conocimiento de Operaciones, Mantenimiento, Ingeniería y Seguridad/Ambiente, y que los umbrales sean aprobados por la organización.</p><p>Fuente consultada: <a class="source-link" href="https://predictiva21.com/analisis-criticidad-integral-activos" target="_blank" rel="noopener">Predictiva21 · Análisis de Criticidad Integral de Activos</a>.</p></section>
+</div>
+</section>
+<script>
+(function () {
+  "use strict";
+  const boot = document.querySelector('[id="zcgBoot"]');
+  const root = boot && boot.closest(".zenner-criticality-guide");
+  if (!root) return;
+  const __idMap = {};
+  const __byId = (oldId) => root.querySelector('[id="' + (__idMap[oldId] || oldId) + '"]');
+  const __mapSelector = (selector) => String(selector).replace(/#([A-Za-z_][\w:-]*)/g, (all, id) => "#" + (__idMap[id] || id)).replace(/\[id=(["'])([^"']+)\1\]/g, (all, quote, id) => '[id="' + (__idMap[id] || id) + '"]');
+  const __select = (selector) => root.querySelector(__mapSelector(selector));
+  const __selectAll = (selector) => root.querySelectorAll(__mapSelector(selector));
+})();
+</script>
+<style>
+/* Ajustes de la versión publicada: letra más grande y lectura en teléfono */
+.zenner-criticality-matrix,.zenner-criticality-guide{zoom:1.2}
+.zenner-criticality-matrix .app,.zenner-criticality-guide .wrap{width:94%}
+.zenner-criticality-matrix .layout>*,.zenner-criticality-matrix .main>*,.zenner-criticality-matrix .matrix-area>*{min-width:0}
+@media(max-width:1250px){.zenner-criticality-matrix .layout,.zenner-criticality-matrix .matrix-area{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.zenner-criticality-matrix,.zenner-criticality-guide{zoom:1.1}.zenner-criticality-matrix .matrix{grid-template-columns:34px repeat(5,minmax(0,1fr))}.zenner-criticality-matrix .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.zenner-criticality-matrix .cell{font-size:9px}}
+</style>
+</main>
+</body>
+</html>
